@@ -1,17 +1,15 @@
 package br.edu.ifpb.ads.padroes.atv1;
 
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.CanalNotificacao;
+
 /**
- * Classe responsável por enviar notificações.
+ * Serviço de notificação que delega o envio ao canal fornecido.
+ * Não conhece os detalhes de cada canal — isso é responsabilidade
+ * das implementações de CanalNotificacao (Padrão Strategy).
  */
 public class ServicoNotificacao {
 
-    public void enviarNotificacao(String canal, String message) {
-        switch (canal.toLowerCase()) {
-            case "email" -> System.out.println("Enviando EMAIL: " + message);
-            case "sms" -> System.out.println("Enviando SMS: " + message);
-            case "push" -> System.out.println("Enviando PUSH NOTIFICATION: " + message);
-            default -> System.out.println("Canal de notificação desconhecido.");
-        }
+    public void enviarNotificacao(CanalNotificacao canal, String mensagem) {
+        canal.enviar(mensagem);
     }
-
 }
