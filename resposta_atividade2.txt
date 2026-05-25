@@ -1,0 +1,19 @@
+Respostas - Atividade 2 (Visitor)
+
+1) Suponha que você precise adicionar um novo tipo de item (por exemplo, "Licença de Software"). O que é necessário modificar?
+
+- No padrão Visitor clássico é preciso:
+  - Criar a nova classe de elemento `LicencaSoftware` que implementa `Elemento` e define `accept(Visitor)` chamando `visitor.visit(this)`.
+  - Adicionar um novo método `visit(LicencaSoftware licenca)` à interface `Visitor`.
+  - Atualizar todas as implementações de `Visitor` (por exemplo, `RelatorioImpostosVisitor` e `ImpressaoValoresVisitor`) para implementar o novo método e lidar com a lógica específica.
+
+2) Por que foi importante separar os visitantes (Visitor) dos elementos (`ProdutoFisico` e `Servico`)? O que isso permite em termos de extensão do sistema?
+
+- Separar visitantes dos elementos permite adicionar operações (como gerar relatórios, calcular impostos, imprimir valores, auditoria) sem modificar as classes dos elementos. Isso respeita o princípio de aberto/fechado em relação a operações: os elementos estão fechados para modificação, enquanto novas funcionalidades são adicionadas via visitantes.
+
+- Vantagens:
+  - Extensibilidade de operações: posso criar novos `Visitor`s sem tocar em `ProdutoFisico`/`Servico`.
+  - Organização: a lógica de uma operação fica centralizada no visitor apropriado.
+  - Testabilidade: visitors podem ser testados isoladamente.
+
+Observação: O padrão Visitor facilita adicionar novas operações, porém torna a adição de novos elementos menos direta (exige alterações na interface `Visitor` e suas implementações). Em cenários onde se espera adicionar muitos tipos de elementos, outro padrão pode ser mais adequado.
