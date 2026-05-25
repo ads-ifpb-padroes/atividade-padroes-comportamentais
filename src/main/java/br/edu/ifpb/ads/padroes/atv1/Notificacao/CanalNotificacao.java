@@ -1,4 +1,4 @@
-package br.edu.ifpb.ads.padroes.atv1;
+package br.edu.ifpb.ads.padroes.atv1.Notificacao;
 
 /**
  * Interface que representa um canal de notificação (Padrão Strategy).

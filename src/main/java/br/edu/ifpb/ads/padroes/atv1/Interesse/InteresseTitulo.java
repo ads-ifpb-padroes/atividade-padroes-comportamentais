@@ -1,4 +1,7 @@
-package br.edu.ifpb.ads.padroes.atv1;
+package br.edu.ifpb.ads.padroes.atv1.Interesse;
+
+import br.edu.ifpb.ads.padroes.atv1.Disco;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.CanalNotificacao;
 
 /**
  * Interesse em discos de um título específico (Observer concreto).

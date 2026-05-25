@@ -1,4 +1,4 @@
-package br.edu.ifpb.ads.padroes.atv1;
+package br.edu.ifpb.ads.padroes.atv1.Notificacao;
 
 /**
  * Implementação do canal de notificação via Email (Padrão Strategy).

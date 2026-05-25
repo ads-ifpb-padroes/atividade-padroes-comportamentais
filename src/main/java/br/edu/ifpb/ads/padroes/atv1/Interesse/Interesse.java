@@ -1,4 +1,8 @@
-package br.edu.ifpb.ads.padroes.atv1;
+package br.edu.ifpb.ads.padroes.atv1.Interesse;
+
+
+import br.edu.ifpb.ads.padroes.atv1.Disco;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.CanalNotificacao;
 
 /**
  * Interface que representa um interessado (Observer) no padrão Observer.

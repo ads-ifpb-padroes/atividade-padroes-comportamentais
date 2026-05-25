@@ -1,5 +1,13 @@
 package br.edu.ifpb.ads.padroes.atv1;
 
+import br.edu.ifpb.ads.padroes.atv1.Interesse.InteresseArtista;
+import br.edu.ifpb.ads.padroes.atv1.Interesse.InteresseGenero;
+import br.edu.ifpb.ads.padroes.atv1.Interesse.InteresseTitulo;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.CanalNotificacao;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.EmailCanalNotificacao;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.PushCanalNotificacao;
+import br.edu.ifpb.ads.padroes.atv1.Notificacao.SmsCanalNotificacao;
+
 /**
  * Classe de demonstração do sistema de notificação de discos.
  */
