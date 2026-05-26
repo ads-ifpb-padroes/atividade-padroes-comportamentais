@@ -1,84 +1,77 @@
 package br.edu.ifpb.ads.padroes.atv1;
 
+import br.edu.ifpb.ads.padroes.atv1.observer.DiscoObserver;
+
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
 /**
  * Classe responsável por gerenciar o repositório de discos.
- * Ela permite buscar discos por título, artista, gênero e ano de lançamento.
+ * Permite buscar discos por título, artista, gênero e ano de lançamento.
  * Além disso, permite adicionar e remover discos do repositório.
+ *
+ * Atua como Subject (Observable) no padrão Observer:
+ * mantém uma lista de DiscoObserver e os notifica a cada novo disco adicionado.
+ *
+ * Não conhece nenhum detalhe de canal nem de critério de interesse —
+ * essas responsabilidades pertencem aos observers (princípio SRP).
  */
 public class RepositorioDiscos {
 
-    private List<Disco> discos = new LinkedList<>();
-    private String canalNotificacao;
+    private final List<Disco> discos = new LinkedList<>();
+    private final List<DiscoObserver> observers = new ArrayList<>();
 
-    private List<String> notificacoesDisco = new LinkedList<>();
-    private List<String> notificacoesArtista = new LinkedList<>();
-    private List<String> notificacoesGenero = new LinkedList<>();
+    // ── Gerenciamento de observers ────────────────────────────────────────────
 
-    private ServicoNotificacao servicoNotificacao = new ServicoNotificacao();
-
-    public List<Disco> buscarDiscos(String titulo) {
-        return discos.stream().filter(d -> d.getTitulo().toLowerCase()
-                .contains(titulo.toLowerCase())).toList();
+    public void adicionarObserver(DiscoObserver observer) {
+        observers.add(observer);
     }
 
-    public List<Disco> buscarDiscosPorArtista(String artista) {
-        return discos.stream().filter(d -> d.getArtista().toLowerCase()
-                .contains(artista.toLowerCase())).toList();
+    public void removerObserver(DiscoObserver observer) {
+        observers.remove(observer);
     }
 
-    public List<Disco> buscarDiscosPorGenero(String genero) {
-        return discos.stream().filter(d -> d.getGenero().toLowerCase()
-                .contains(genero.toLowerCase())).toList();
-    }
-
-    public List<Disco> buscarDiscosPorAno(int ano) {
-        return discos.stream().filter(d -> d.getAnoLancamento() == ano).toList();
-    }
+    // ── Operações do repositório ──────────────────────────────────────────────
 
     public void addDisco(Disco disco) {
         discos.add(disco);
-        notificar(disco);
+        notificarObservers(disco);
     }
 
     public void removeDisco(Disco disco) {
         discos.remove(disco);
     }
 
-    public String getCanalNotificacao() {
-        return canalNotificacao;
+    public List<Disco> buscarDiscos(String titulo) {
+        return discos.stream()
+                .filter(d -> d.getTitulo().toLowerCase().contains(titulo.toLowerCase()))
+                .toList();
     }
 
-    public void setCanalNotificacao(String canalNotificacao) {
-        this.canalNotificacao = canalNotificacao;
+    public List<Disco> buscarDiscosPorArtista(String artista) {
+        return discos.stream()
+                .filter(d -> d.getArtista().toLowerCase().contains(artista.toLowerCase()))
+                .toList();
     }
 
-    public void addNotificacaoDisco(String disco) {
-        notificacoesDisco.add(disco);
+    public List<Disco> buscarDiscosPorGenero(String genero) {
+        return discos.stream()
+                .filter(d -> d.getGenero().toLowerCase().contains(genero.toLowerCase()))
+                .toList();
     }
 
-    public void addNotificacaoArtista(String artista) {
-        notificacoesArtista.add(artista);
+    public List<Disco> buscarDiscosPorAno(int ano) {
+        return discos.stream()
+                .filter(d -> d.getAnoLancamento() == ano)
+                .toList();
     }
 
-    public void addNotificacaoGenero(String genero) {
-        notificacoesGenero.add(genero);
+    // ── Notificação interna ───────────────────────────────────────────────────
+
+    private void notificarObservers(Disco disco) {
+        for (DiscoObserver observer : observers) {
+            observer.atualizar(disco);
+        }
     }
-
-    private void notificar(Disco disco) {
-        notificacoesDisco.stream().filter(d -> disco.getTitulo().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco adicionado: " + disco.getTitulo());
-        });
-
-        notificacoesArtista.stream().filter(d -> disco.getArtista().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco do artista: " + disco.getArtista());
-        });
-
-        notificacoesGenero.stream().filter(d -> disco.getGenero().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco do gênero: " + disco.getGenero());
-        });
-    }
-
 }
