@@ -11,15 +11,9 @@ import java.util.List;
 public class RepositorioDiscos {
 
     private List<Disco> discos = new LinkedList<>();
-    private String canalNotificacao;
+    private List<InteressadoDisco> observadores = new LinkedList<>();
 
-    private List<String> notificacoesDisco = new LinkedList<>();
-    private List<String> notificacoesArtista = new LinkedList<>();
-    private List<String> notificacoesGenero = new LinkedList<>();
-
-    private ServicoNotificacao servicoNotificacao = new ServicoNotificacao();
-
-    public List<Disco> buscarDiscos(String titulo) {
+    public List<Disco> buscarDiscosPorTitulo(String titulo) {
         return discos.stream().filter(d -> d.getTitulo().toLowerCase()
                 .contains(titulo.toLowerCase())).toList();
     }
@@ -47,38 +41,17 @@ public class RepositorioDiscos {
         discos.remove(disco);
     }
 
-    public String getCanalNotificacao() {
-        return canalNotificacao;
+    // Métodos para Inscrição e Desinscrição (gerenciamento do padrão Observer)
+    public void registrarObservador(InteressadoDisco observador) {
+        this.observadores.add(observador);
     }
 
-    public void setCanalNotificacao(String canalNotificacao) {
-        this.canalNotificacao = canalNotificacao;
+    public void removerObservador(InteressadoDisco observador) {
+        this.observadores.remove(observador);
     }
 
-    public void addNotificacaoDisco(String disco) {
-        notificacoesDisco.add(disco);
-    }
-
-    public void addNotificacaoArtista(String artista) {
-        notificacoesArtista.add(artista);
-    }
-
-    public void addNotificacaoGenero(String genero) {
-        notificacoesGenero.add(genero);
-    }
-
-    private void notificar(Disco disco) {
-        notificacoesDisco.stream().filter(d -> disco.getTitulo().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco adicionado: " + disco.getTitulo());
-        });
-
-        notificacoesArtista.stream().filter(d -> disco.getArtista().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco do artista: " + disco.getArtista());
-        });
-
-        notificacoesGenero.stream().filter(d -> disco.getGenero().contains(d)).forEach(d -> {
-            servicoNotificacao.enviarNotificacao(canalNotificacao, "Novo disco do gênero: " + disco.getGenero());
-        });
+    private void  notificar(Disco disco) {
+        observadores.forEach(o -> o.atualizar(disco));
     }
 
 }
